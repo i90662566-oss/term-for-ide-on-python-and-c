@@ -1,6 +1,7 @@
 #include <iostream>
 #include<filesystem>
 #include <fstream>
+#include <unistd.h>
 
 
 
@@ -62,7 +63,7 @@ int main() {
         }
 
 
-        // Создаём файл: если он уже есть — перезапишется, если нет — создастся
+       
         if (command=="create file") {
 
 
@@ -79,12 +80,25 @@ int main() {
 
             std::ofstream out_file(file_pat);
             if (out_file.is_open()) {
-                // Можно сразу что-то записать:
+                
                 //out_file << ";
                 out_file.close();
                 std::cout << "Файл создан: " << file_pat << "\n";
             } else {
                 std::cerr << "Не удалось создать файл: " << file_pat << "\n";
+
+            }
+            if(command=="cd"){
+                std::string what_path;
+            std::getline(std::cin, what_path);
+                 if (chdir(what_path.c_str()) == 0) {
+
+        
+    } else {
+        
+    }
+                
+
             }
         }
 
